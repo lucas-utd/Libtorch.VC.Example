@@ -2,8 +2,8 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <!-- LibTorch Paths -->
-    <LibTorchDebugRoot>D:\Test\Test\libtorch-win-shared-with-deps-debug-2.5.1+cu124\libtorch</LibTorchDebugRoot>
-    <LibTorchReleaseRoot>D:\Test\Test\libtorch-win-shared-with-deps-2.5.1+cu124\libtorch</LibTorchReleaseRoot>
+    <LibTorchDebugRoot>D:\Path\To\libtorch-win-shared-with-deps-debug-2.5.1+cu124\libtorch</LibTorchDebugRoot>
+    <LibTorchReleaseRoot>D:\Path\To\libtorch-win-shared-with-deps-2.5.1+cu124\libtorch</LibTorchReleaseRoot>
     
     <!-- CUDA Paths -->
     <CUDAToolkitRoot>C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.4</CUDAToolkitRoot>
