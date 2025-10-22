@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <!-- LibTorch Paths -->
+    <LibTorchDebugRoot>D:\Test\Test\libtorch-win-shared-with-deps-debug-2.5.1+cu124\libtorch</LibTorchDebugRoot>
+    <LibTorchReleaseRoot>D:\Test\Test\libtorch-win-shared-with-deps-2.5.1+cu124\libtorch</LibTorchReleaseRoot>
+    
+    <!-- CUDA Paths -->
+    <CUDAToolkitRoot>C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.4</CUDAToolkitRoot>
+  </PropertyGroup>
+
+  <!-- Debug Configuration Paths -->
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+    <LibTorchRoot>$(LibTorchDebugRoot)</LibTorchRoot>
+    <LibTorchInclude>$(LibTorchRoot)\include</LibTorchInclude>
+    <LibTorchIncludeApi>$(LibTorchRoot)\include\torch\csrc\api\include</LibTorchIncludeApi>
+    <LibTorchLib>$(LibTorchRoot)\lib</LibTorchLib>
+  </PropertyGroup>
+
+  <!-- Release Configuration Paths -->
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <LibTorchRoot>$(LibTorchReleaseRoot)</LibTorchRoot>
+    <LibTorchInclude>$(LibTorchRoot)\include</LibTorchInclude>
+    <LibTorchIncludeApi>$(LibTorchRoot)\include\torch\csrc\api\include</LibTorchIncludeApi>
+    <LibTorchLib>$(LibTorchRoot)\lib</LibTorchLib>
+  </PropertyGroup>
+
+  <!-- Common Paths -->
+  <PropertyGroup>
+    <CUDAInclude>$(CUDAToolkitRoot)\include</CUDAInclude>
+    <CUDALib>$(CUDAToolkitRoot)\lib\x64</CUDALib>
+  </PropertyGroup>
+
+  <!-- LibTorch Dependencies -->
+  <PropertyGroup>
+    <LibTorchLibs>caffe2_nvrtc.lib;c10.lib;c10_cuda.lib;kineto.lib;torch.lib;torch_cpu.lib;torch_cuda.lib;cublas.lib;cudart.lib;cufft.lib;curand.lib</LibTorchLibs>
+    <LibTorchAdditionalParams>-INCLUDE:?warp_size@cuda@at@@YAHXZ</LibTorchAdditionalParams>
+  </PropertyGroup>
+
+  <!-- CUDA Dependencies -->
+  <PropertyGroup>
+    <CUDALibs>cublas.lib;cudart.lib;cufft.lib;curand.lib</CUDALibs>
+  </PropertyGroup>
+
+  <!-- System Libraries -->
+  <PropertyGroup>
+    <SystemLibs>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</SystemLibs>
+  </PropertyGroup>
+</Project>
